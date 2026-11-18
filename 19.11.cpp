@@ -59,6 +59,55 @@ namespace
   private:
     int x_, y_;
   };
+  class Circle: public Planar
+  {
+  public:
+    Circle(Point p, int r):
+      p_(p),
+      r_(r)
+    {}
+
+    virtual ~Circle() = default;
+
+    virtual std::ostream& info(std::ostream& out) override
+    {
+      return out << "Circle";
+    }
+
+    virtual int x() const override
+    {
+      return p_.x();
+    }
+
+    virtual int y() const override
+    {
+      return p_.y();
+    }
+
+    virtual int abs_sqr() const override
+    {
+      return p_.abs_sqr();
+    }
+
+    double sqr() const
+    {
+      return 3.141592653589793 * r_ * r_;
+    }
+
+    void move(Point p)
+    {
+      p_ = p;
+    }
+
+    void resize(int r)
+    {
+      r_ = r;
+    }
+
+  private:
+    Point p_;
+    int r_;
+  };
 
   class Vector: public Planar
   {
@@ -148,6 +197,35 @@ namespace
   private:
     Color cl_;
   };
+
+  class ColoredCircle: public Circle, public Colored
+  {
+  public:
+    ColoredCircle(Point p, int r, Color color):
+      Circle(p, r),
+      cl_(color)
+    {}
+
+    virtual ~ColoredCircle() = default;
+
+    virtual std::ostream& info(std::ostream& out) override
+    {
+      return out << "Colored circle";
+    }
+
+    virtual Color getColor() const override
+    {
+      return cl_;
+    }
+
+    virtual void setColor(Color color) override
+    {
+      cl_ = color;
+    }
+
+  private:
+    Color cl_;
+  };
 }
 
 std::ostream& print_abs_sqr(std::ostream& out, Planar* pl)
@@ -165,7 +243,7 @@ void del(Planar* pls[], size_t size)
 
 int main()
 {
-  const size_t cap = 6;
+  const size_t cap = 8;
   Planar* pls[cap];
   size_t size = 0;
   try
@@ -176,6 +254,8 @@ int main()
     pls[size++] = new Vector(Point(3, 4), Point(1, 2));
     pls[size++] = new ColoredPoint(Point(1, 2), Color::RED);
     pls[size++] = new ColoredPoint(Point(3, 4), Color::GREEN);
+    pls[size++] = new Circle(Point(1, 2), 5);
+    pls[size++] = new ColoredCircle(Point(3, 4), 3, Color::BLUE);
   }
   catch (const std::exception& e)
   {
