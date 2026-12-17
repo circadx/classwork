@@ -18,12 +18,12 @@ namespace davydkina
     virtual ~IDraw() = default;
   };
 
-  bool operator==(p_t a, p_t b)
+  inline bool operator==(p_t a, p_t b)
   {
     return a.x == b.x && a.y == b.y;
   }
 
-  bool operator!=(p_t a, p_t b)
+  inline bool operator!=(p_t a, p_t b)
   {
     return !(a == b);
   }
@@ -49,7 +49,7 @@ namespace davydkina
     return r;
   }
 
-  void points(const IDraw& shp, p_t** pts, size_t& sz)
+  inline void points(const IDraw& shp, p_t** pts, size_t& sz)
   {
     p_t first = shp.begin(), curr = first;
     size_t cap_res = 1, sz_res = 0;
